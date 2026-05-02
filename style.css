@@ -144,8 +144,19 @@ p { line-height: 1.7; }
 .workspace-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .screen-content { margin-top: 24px; }
 .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.demo-card, .table-card, .empty-state { background: white; border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
+.demo-card, .table-card, .empty-state, .connection-strip, .wallet-hero-card, .asset-card { background: white; border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
 .demo-card strong { display: block; font: 800 26px 'JetBrains Mono', monospace; margin-top: 12px; }
+.connection-strip { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: center; margin-bottom: 14px; background: linear-gradient(135deg, rgba(53,213,255,0.14), rgba(68,226,138,0.14)); }
+.connection-strip strong { display: block; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+.wallet-hero-card { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items: center; margin-bottom: 14px; background: radial-gradient(circle at top left, rgba(53,213,255,0.18), transparent 45%), #fff; }
+.wallet-hero-card h3 { margin-bottom: 10px; }
+.live-orb { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: rgba(68,226,138,0.16); color: #064e3b; font-weight: 900; }
+.live-orb span { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 8px rgba(68,226,138,0.16); animation: livePulse 1.6s ease-in-out infinite; }
+.asset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.asset-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.asset-card > div:last-child { text-align: right; }
+.asset-card strong { display: block; font-family: 'JetBrains Mono', monospace; }
+.coin-badge { width: 42px; height: 42px; display: inline-grid; place-items: center; margin-right: 10px; border-radius: 15px; background: var(--ink); color: var(--cyan); font-weight: 900; }
 .table-card { margin-top: 14px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; min-width: 620px; }
 th, td { text-align: left; padding: 14px 10px; border-bottom: 1px solid var(--line); }
@@ -169,6 +180,7 @@ input, select { width: 100%; min-height: 48px; border: 1px solid var(--line); bo
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 @keyframes grow { from { height: 5%; } }
+@keyframes livePulse { 50% { transform: scale(0.72); box-shadow: 0 0 0 12px rgba(68,226,138,0.08); } }
 
 @media (max-width: 920px) {
   .desktop-nav, .ghost-btn { display: none; }
@@ -177,7 +189,8 @@ input, select { width: 100%; min-height: 48px; border: 1px solid var(--line); bo
   .mobile-nav a { padding: 13px; border-radius: 14px; }
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 52px; }
   .dashboard-preview { transform: none; }
-  .value-strip, .feature-grid, .flow-grid, .demo-grid { grid-template-columns: repeat(2, 1fr); }
+  .value-strip, .feature-grid, .flow-grid, .demo-grid, .asset-grid { grid-template-columns: repeat(2, 1fr); }
+  .connection-strip, .wallet-hero-card { grid-template-columns: 1fr; }
   .app-shell { grid-template-columns: 1fr; }
   .sidebar { display: flex; gap: 8px; overflow-x: auto; }
   .brand.mini { display: none; }
@@ -190,7 +203,9 @@ input, select { width: 100%; min-height: 48px; border: 1px solid var(--line); bo
   .section, .section-grid { width: calc(100% - 24px); }
   .hero { padding-top: 42px; }
   .hero-actions .large, .pricing .large { width: 100%; }
-  .value-strip, .feature-grid, .flow-grid, .metric-grid, .demo-grid { grid-template-columns: 1fr; }
+  .value-strip, .feature-grid, .flow-grid, .metric-grid, .demo-grid, .asset-grid { grid-template-columns: 1fr; }
+  .asset-card { align-items: flex-start; flex-direction: column; }
+  .asset-card > div:last-child { text-align: left; }
   .workspace, .dashboard-preview { padding: 16px; border-radius: 26px; }
   .workspace-top { align-items: flex-start; flex-direction: column; }
   .workspace-actions, .workspace-actions button { width: 100%; }

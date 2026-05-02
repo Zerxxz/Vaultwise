@@ -26,7 +26,8 @@
     </nav>
     <div class="header-actions">
       <button class="ghost-btn" data-open-auth>Log in</button>
-      <button class="primary-btn" data-open-auth>Start free</button>
+      <button class="secondary-btn" id="googleConnectBtn">Google</button>
+      <button class="primary-btn" id="walletConnectBtn">Connect wallet</button>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     </div>
   </header>
@@ -45,7 +46,8 @@
         <h1>Track your money before it disappears into wallets, swaps, and daily spending.</h1>
         <p class="hero-subtitle">VaultWise helps Web3 users monitor income, expenses, wallets, gas fees, and future runway from one calm financial command center.</p>
         <div class="hero-actions">
-          <button class="primary-btn large" data-open-auth>Start tracking now</button>
+          <button class="primary-btn large" id="heroWalletConnect">Connect wallet</button>
+          <button class="secondary-btn large" id="heroGoogleConnect">Continue with Google</button>
           <a class="secondary-btn large" href="#dashboard">View demo dashboard</a>
         </div>
         <div class="trust-row">
@@ -59,14 +61,14 @@
         <div class="preview-header">
           <div>
             <p class="muted">Total net worth</p>
-            <h2>$24,860.42</h2>
+            <h2 id="heroNetWorth">$24,860.42</h2>
           </div>
-          <span class="growth">+8.4%</span>
+          <span class="growth" id="walletStatusPill">Demo live</span>
         </div>
         <div class="metric-grid">
           <article class="metric-card income"><span>Income</span><strong>$6,240</strong><small>3 sources</small></article>
           <article class="metric-card expense"><span>Expenses</span><strong>$3,180</strong><small>72% of usual</small></article>
-          <article class="metric-card crypto"><span>Wallets</span><strong>$17,140</strong><small>4 chains</small></article>
+          <article class="metric-card crypto"><span>Wallets</span><strong id="heroWalletValue">$17,140</strong><small id="heroWalletMeta">4 chains</small></article>
           <article class="metric-card runway"><span>Runway</span><strong>5.8 mo</strong><small>future view</small></article>
         </div>
         <div class="chart-card">
@@ -147,12 +149,13 @@
       <button class="close-btn" data-close-modal aria-label="Close">×</button>
       <p class="eyebrow">Welcome</p>
       <h2 id="authTitle">Create your VaultWise account</h2>
-      <p class="muted">Use email or read-only wallet login. VaultWise cannot move your funds.</p>
+      <p class="muted">Use Google or read-only wallet login. VaultWise cannot move your funds.</p>
       <form class="stack-form" id="signupForm">
         <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
         <label>Password<input type="password" name="password" placeholder="Minimum 8 characters" minlength="8" required></label>
         <button class="primary-btn" type="submit">Create my account</button>
-        <button class="secondary-btn" type="button">Continue with wallet</button>
+        <button class="secondary-btn" type="button" id="modalGoogleConnect">Continue with Google</button>
+        <button class="secondary-btn" type="button" id="modalWalletConnect">Continue with wallet</button>
       </form>
       <p class="form-message" id="authMessage"></p>
     </div>
