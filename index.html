@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultWise - Finance Tracking for Web3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a href="#home" class="brand" aria-label="VaultWise home">
+      <span class="brand-mark">V</span>
+      <span>VaultWise</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#features">Features</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#flows">Flows</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <button class="ghost-btn" data-open-auth>Log in</button>
+      <button class="primary-btn" data-open-auth>Start free</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#features">Features</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#flows">Flows</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+
+  <main id="home">
+    <section class="hero section-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Fiat + crypto money clarity</p>
+        <h1>Track your money before it disappears into wallets, swaps, and daily spending.</h1>
+        <p class="hero-subtitle">VaultWise helps Web3 users monitor income, expenses, wallets, gas fees, and future runway from one calm financial command center.</p>
+        <div class="hero-actions">
+          <button class="primary-btn large" data-open-auth>Start tracking now</button>
+          <a class="secondary-btn large" href="#dashboard">View demo dashboard</a>
+        </div>
+        <div class="trust-row">
+          <span>Read-only wallet access</span>
+          <span>No credit card</span>
+          <span>Beginner-friendly</span>
+        </div>
+      </div>
+
+      <aside class="dashboard-preview reveal" id="dashboard">
+        <div class="preview-header">
+          <div>
+            <p class="muted">Total net worth</p>
+            <h2>$24,860.42</h2>
+          </div>
+          <span class="growth">+8.4%</span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card income"><span>Income</span><strong>$6,240</strong><small>3 sources</small></article>
+          <article class="metric-card expense"><span>Expenses</span><strong>$3,180</strong><small>72% of usual</small></article>
+          <article class="metric-card crypto"><span>Wallets</span><strong>$17,140</strong><small>4 chains</small></article>
+          <article class="metric-card runway"><span>Runway</span><strong>5.8 mo</strong><small>future view</small></article>
+        </div>
+        <div class="chart-card">
+          <div class="chart-top"><span>Cash flow</span><small>Last 30 days</small></div>
+          <div class="bars" aria-label="Cash flow chart">
+            <span style="height:42%"></span><span style="height:72%"></span><span style="height:50%"></span><span style="height:86%"></span><span style="height:58%"></span><span style="height:66%"></span><span style="height:92%"></span>
+          </div>
+        </div>
+        <div class="insight-card"><span class="pulse"></span>You paid $124 in gas fees this month. Review if this affects your returns.</div>
+      </aside>
+    </section>
+
+    <section class="value-strip reveal" aria-label="Product stats">
+      <div><strong>12+</strong><span>Web3 categories</span></div>
+      <div><strong>Read-only</strong><span>Wallet tracking</span></div>
+      <div><strong>5 min</strong><span>Setup flow</span></div>
+      <div><strong>Weekly</strong><span>Money insights</span></div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Core features</p>
+        <h2>Designed for modern money habits.</h2>
+        <p>Clear enough for newcomers, powerful enough for DAO contributors, traders, and crypto-native freelancers.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><span class="icon">◇</span><h3>Unified Money View</h3><p>See fiat income, crypto holdings, expenses, and transfers without spreadsheet chaos.</p></article>
+        <article class="feature-card reveal"><span class="icon">↯</span><h3>Wallet-Aware Insights</h3><p>Understand swaps, gas fees, inflows, outflows, and wallet movement at a glance.</p></article>
+        <article class="feature-card reveal"><span class="icon">⌁</span><h3>Smart Budgets</h3><p>Create monthly limits for food, subscriptions, DeFi, NFTs, gas fees, and custom categories.</p></article>
+        <article class="feature-card reveal"><span class="icon">◎</span><h3>Future Runway</h3><p>Know how many months your finances can support you based on average spending.</p></article>
+      </div>
+    </section>
+
+    <section class="app-shell section reveal">
+      <aside class="sidebar">
+        <div class="brand mini"><span class="brand-mark">V</span><span>VaultWise</span></div>
+        <button class="nav-item active" data-screen="overview">Dashboard</button>
+        <button class="nav-item" data-screen="transactions">Transactions</button>
+        <button class="nav-item" data-screen="wallets">Wallets</button>
+        <button class="nav-item" data-screen="budgets">Budgets</button>
+        <button class="nav-item" data-screen="insights">Insights</button>
+        <button class="nav-item" data-screen="goals">Goals</button>
+      </aside>
+      <section class="workspace">
+        <div class="workspace-top">
+          <div><p class="muted">Demo product UI</p><h2 id="screenTitle">Dashboard</h2></div>
+          <div class="workspace-actions"><button class="secondary-btn" id="emptyStateBtn">Toggle empty</button><button class="primary-btn" data-open-transaction>Add transaction</button></div>
+        </div>
+        <div id="screenContent" class="screen-content"></div>
+      </section>
+    </section>
+
+    <section class="section flow-section" id="flows">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Conversion flow</p>
+        <h2>From first visit to first insight.</h2>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-step reveal"><span>01</span><h3>Create account</h3><p>Email or wallet login. Wallet login is optional for newcomers.</p></article>
+        <article class="flow-step reveal"><span>02</span><h3>Choose goal</h3><p>Track spending, manage irregular income, save for the future, or separate investments.</p></article>
+        <article class="flow-step reveal"><span>03</span><h3>Add money data</h3><p>Connect wallets, upload CSV, or manually add income and expense records.</p></article>
+        <article class="flow-step reveal"><span>04</span><h3>Get insight</h3><p>See where money goes, what changed, and what to adjust before overspending.</p></article>
+      </div>
+    </section>
+
+    <section class="pricing section reveal" id="pricing">
+      <div>
+        <p class="eyebrow">Start simple</p>
+        <h2>Your future finances should not be a mystery.</h2>
+        <p>Add transactions manually for free. Upgrade later for wallet sync, reports, and advanced Web3 insights.</p>
+      </div>
+      <button class="primary-btn large" data-open-auth>Create free account</button>
+    </section>
+  </main>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="close-btn" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Welcome</p>
+      <h2 id="authTitle">Create your VaultWise account</h2>
+      <p class="muted">Use email or read-only wallet login. VaultWise cannot move your funds.</p>
+      <form class="stack-form" id="signupForm">
+        <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+        <label>Password<input type="password" name="password" placeholder="Minimum 8 characters" minlength="8" required></label>
+        <button class="primary-btn" type="submit">Create my account</button>
+        <button class="secondary-btn" type="button">Continue with wallet</button>
+      </form>
+      <p class="form-message" id="authMessage"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="transactionModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="txTitle">
+      <button class="close-btn" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">Quick add</p>
+      <h2 id="txTitle">Add transaction</h2>
+      <form class="stack-form" id="transactionForm">
+        <label>Type<select name="type"><option>Expense</option><option>Income</option><option>Transfer</option><option>Gas fee</option><option>Swap</option></select></label>
+        <label>Amount<input type="number" name="amount" placeholder="120.00" required></label>
+        <label>Category<select name="category"><option>Food</option><option>DAO payment</option><option>Gas fees</option><option>DeFi</option><option>NFT purchase</option><option>Savings</option></select></label>
+        <label>Note<input type="text" name="note" placeholder="Optional description"></label>
+        <button class="primary-btn" type="submit">Save transaction</button>
+      </form>
+      <p class="form-message" id="txMessage"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
